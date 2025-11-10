@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil MTS Ishthifaiyah Nahdliyah</title>
+    <!-- Memuat Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Icon dari Lucide untuk desain yang bersih -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Konfigurasi Tailwind CSS untuk Tema Krem-Coklat -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-tan': '#D4B79A',    // Cream/Tan Utama Baru
+                        'accent-cream': '#F5EFE6',   // Krem Hangat Sangat Terang (Background)
+                        'accent-brown': '#4A362D',   // Coklat Cocoa Gelap (Teks Utama)
+                        'bg-light': '#F5EFE6',       // Background Utama Krem
+                        'text-dark': '#4A362D',      // Teks Utama Coklat Gelap
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Menggunakan font Inter dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        /* Efek smooth scroll untuk navigasi */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Gaya kustom untuk kontainer utama */
+        .container-section {
+            padding: 4rem 1rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Styling card Program Unggulan */
+        .program-card {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Mengubah warna bayangan menjadi bayangan dari Primary Tan baru */
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(212, 183, 154, 0.5), 0 4px 6px -2px rgba(212, 183, 154, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-text-dark bg-bg-light">
+
+    <!-- Navbar/Header -->
+    <nav class="sticky top-0 z-50 bg-primary-tan shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <!-- Teks di Navbar diubah menjadi Coklat Gelap agar kontras dengan latar Tan -->
+                    <a href="#hero" class="text-2xl font-extrabold text-accent-brown tracking-wide">
+                        <i data-lucide="mosque" class="inline-block w-6 h-6 mr-2"></i>MTS Ishthifaiyah Nahdliyah
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <!-- Link diubah menjadi Coklat Gelap -->
+                        <a href="#tentang" class="nav-link text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Tentang Kami</a>
+                        <a href="#visi-misi" class="nav-link text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Visi & Misi</a>
+                        <a href="#program" class="nav-link text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Program</a>
+                        <a href="#galeri" class="nav-link text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Galeri</a>
+                        <!-- Link Baru: Guru & Karyawan -->
+                        <a href="#guru-karyawan" class="nav-link text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Guru & Karyawan</a>
+                        <!-- Button Hubungi Kami - Menggunakan skema Cream/Brown -->
+                        <a href="#kontak" class="nav-link bg-accent-cream text-accent-brown hover:bg-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-150 shadow-md">Hubungi Kami</a>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <!-- Icon diubah menjadi Coklat Gelap agar kontras dengan latar Tan -->
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-accent-brown hover:text-text-dark/80 hover:bg-primary-tan/80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-primary-tan focus:ring-accent-brown">
+                        <span class="sr-only">Buka menu utama</span>
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <!-- Link diubah menjadi Coklat Gelap -->
+                <a href="#tentang" class="nav-link block text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-base font-medium">Tentang Kami</a>
+                <a href="#visi-misi" class="nav-link block text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-base font-medium">Visi & Misi</a>
+                <a href="#program" class="nav-link block text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-base font-medium">Program</a>
+                <a href="#galeri" class="nav-link block text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-base font-medium">Galeri</a>
+                <!-- Link Baru: Guru & Karyawan -->
+                <a href="#guru-karyawan" class="nav-link block text-accent-brown hover:bg-primary-tan/80 px-3 py-2 rounded-md text-base font-medium">Guru & Karyawan</a>
+                <a href="#kontak" class="nav-link block bg-accent-cream text-accent-brown hover:bg-white px-3 py-2 rounded-md text-base font-semibold mt-2">Hubungi Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="relative bg-primary-tan/90 min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 opacity-50" 
+         style="background-image: url('1.png'); 
+                background-size: cover; 
+                background-position: center;">
+    </div>     
+		
+        <div class="container-section text-center relative z-10 py-24">
+            <!-- Tagline Utama -->
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-accent-brown mb-4 leading-tight">
+                MENCETAK GENERASI PAHAM AGAMA DAN BERKARAKTER
+            </h1>
+            <!-- Deskripsi -->
+            <p class="text-xl sm:text-2xl text-accent-brown mb-8 max-w-3xl mx-auto">
+                MTS Isthifaiyah Nahdliyah: Yang mengedepankan pendidikan umum berorientasi ilmu pengetahuan dan teknologi dan didasari dengan fondasi agama yang kuat.
+            </p>
+            <!-- Button Hero - Menggunakan skema Cream/Brown -->
+            <a href="https://ppdb.mtsinpekalongan.com/?fbclid=PAb21jcAN-aCFleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAad5y2NV6wTn7cOgquDJsSE1wORxGzqXKrTigwqOJUuEvvNg6eoYKW_BKwHvRA_aem_f91ZKLY4MbB9tDt44L3nYg" 
+   class="inline-flex items-center bg-accent-cream text-accent-brown font-bold py-3 px-8 rounded-full text-lg shadow-xl hover:bg-white transform hover:scale-105 transition duration-300">
+    Info PPDB <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+</a>
+        </div>
+        
+    </section>
+
+    <!-- 2. Tentang Kami Section -->
+    <section id="tentang" class="container-section bg-bg-light">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 border-b-4 border-accent-brown inline-block pb-2 text-accent-brown">
+            Tentang Kami
+        </h2>
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <!-- PERUBAHAN 1: Paragraf Pembuka Baru -->
+                <p class="text-lg mb-6 leading-relaxed">
+                    MTS Ishthifaiyah Nahdliyah didirikan pada tahun 1992, madrasah ini bertujuan mewujudkan harapan masyarakat untuk menjadi madrasah yang favorit dan berkualitas, dibuktikan dengan berbagai prestasi di tingkat daerah maupun provinsi yang tidak dapat disebutkan seluruhnya.
+                </p>
+                <!-- PERUBAHAN 2: Teks Miring/Blockquote Baru -->
+                <p class="text-lg leading-relaxed border-l-4 border-primary-tan pl-4 italic bg-primary-tan/10 p-4 rounded-lg">
+                    Kami berkomitmen mencetak lulusan yang berbudi luhur, berakhlak mulia, cakap, cerdas, percaya diri, dan berguna bagi nusa dan bangsa sesuai dengan maksud dan tujuan pendidikan nasional.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <!-- Icon diubah menjadi Primary Tan -->
+                    <div class="flex items-center text-primary-tan font-semibold">
+                        <i data-lucide="book-open-check" class="w-6 h-6 mr-2"></i> Kurikulum Terpadu
+                    </div>
+                    <div class="flex items-center text-primary-tan font-semibold">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 mr-2"></i> Guru Bersertifikasi
+                    </div>
+                    <div class="flex items-center text-primary-tan font-semibold">
+                        <i data-lucide="hand-heart" class="w-6 h-6 mr-2"></i> Pembinaan Karakter
+                    </div>
+                </div>
+            </div>
+            <!-- Placeholder Ilustrasi/Foto Sekolah -->
+            <div class="rounded-xl overflow-hidden shadow-2xl bg-gray-200 h-64 md:h-96 flex items-center justify-center">
+                <img src="gedung.png" alt="Foto Gedung Sekolah" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Visi & Misi Section -->
+    <section id="visi-misi" class="container-section bg-primary-tan/5">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 border-b-4 border-primary-tan inline-block pb-2 text-primary-tan">
+            Visi & Misi
+        </h2>
+        <div class="grid md:grid-cols-3 gap-10">
+            <!-- Visi Card -->
+            <div class="md:col-span-1 bg-white p-8 rounded-xl shadow-lg border-t-4 border-accent-brown">
+                <div class="text-center mb-6">
+                    <i data-lucide="target" class="w-10 h-10 text-accent-brown mx-auto mb-3"></i>
+                    <!-- Teks diubah menjadi Primary Tan -->
+                    <h3 class="text-2xl font-bold text-primary-tan">Visi</h3>
+                </div>
+                <!-- Visi Baru dimasukkan di sini -->
+                <p class="text-lg italic text-center leading-relaxed text-text-dark">
+                    Terwujudnya insan yang unggul dalam IMTAQ dan IPTEK serta peduli lingkungan dan cinta tanah air.
+                </p>
+            </div>
+            
+            <!-- Misi List -->
+            <div class="md:col-span-2 bg-white p-8 rounded-xl shadow-lg border-l-4 border-primary-tan">
+                <div class="text-center mb-6">
+                    <i data-lucide="list-checks" class="w-10 h-10 text-primary-tan mx-auto mb-3"></i>
+                    <h3 class="text-2xl font-bold text-primary-tan">Misi Kami</h3>
+                </div>
+                <ul class="space-y-4 text-lg">
+                    <!-- Checkmarks diubah menjadi Primary Tan -->
+                    <li class="flex items-start">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-primary-tan mr-3 mt-1 flex-shrink-0"></i>
+                        <span class="font-semibold">Pendidikan Karakter dan Agama:</span> Membentuk warga madrasah yang beriman, bertaqwa, berakhlak mulia, dan berbudi pekerti luhur dengan mengembangkan sikap religius.
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-primary-tan mr-3 mt-1 flex-shrink-0"></i>
+                        <span class="font-semibold">Kualitas Akademik dan Non-Akademik:</span> Meningkatkan mutu madrasah (sesuai standar nasional), menyelenggarakan pendidikan yang unggul dalam akademik dan non-akademik, serta menciptakan budaya madrasah yang mendorong semangat keunggulan dan kedisiplinan.
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-primary-tan mr-3 mt-1 flex-shrink-0"></i>
+                        <span class="font-semibold">Pengembangan Potensi dan Keterampilan Abad 21:</span> Memberdayakan warga madrasah agar memiliki nilai budaya dan karakter bangsa, menguasai IPTEK (literasi dan numerasi), memiliki keterampilan digital, dan mengembangkan jiwa wirausaha (inovatif dan kreatif).
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-primary-tan mr-3 mt-1 flex-shrink-0"></i>
+                        <span class="font-semibold">Pelestarian Lingkungan dan Nilai Ke-NU-an:</span> Menumbuhkan kesadaran konservasi lingkungan (Peduli Lingkungan Hidup/PLH dan PADM), serta menanamkan nilai-nilai Islam Ahlussunnah Wal Jama'ah An Nahdliyah.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Kegiatan Ekstrakurikuler Unggulan Section -->
+    <section id="program" class="container-section bg-bg-light">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 border-b-4 border-accent-brown inline-block pb-2 text-accent-brown">
+            Kegiatan Ekstrakurikuler Unggulan
+        </h2>
+
+        <!-- Diubah menjadi grid 2 kolom (mobile) dan 4 kolom (desktop) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Ekstrakurikuler 1: Pramuka -->
+            <div class="program-card bg-white p-6 rounded-xl shadow-lg border-t-8 border-primary-tan/80">
+                <i data-lucide="tent" class="w-10 h-10 text-accent-brown mb-4"></i>
+                <h3 class="text-xl font-bold mb-3 text-primary-tan">Pramuka</h3>
+                <p class="text-gray-600">
+                    Pengembangan keterampilan hidup, kepemimpinan, kemandirian, dan cinta tanah air melalui kegiatan alam terbuka yang menyenangkan dan edukatif.
+                </p>
+            </div>
+
+            <!-- Ekstrakurikuler 2: English Club -->
+            <div class="program-card bg-white p-6 rounded-xl shadow-lg border-t-8 border-primary-tan/80">
+                <i data-lucide="globe" class="w-10 h-10 text-accent-brown mb-4"></i>
+                <h3 class="text-xl font-bold mb-3 text-primary-tan">English Club</h3>
+                <p class="text-gray-600">
+                    Meningkatkan kemampuan berbahasa Inggris (speaking, listening, writing) siswa melalui diskusi, debat, dan permainan interaktif yang berfokus pada komunikasi praktis.
+                </p>
+            </div>
+
+            <!-- Ekstrakurikuler 3: Hadroh -->
+            <div class="program-card bg-white p-6 rounded-xl shadow-lg border-t-8 border-primary-tan/80">
+                <i data-lucide="music" class="w-10 h-10 text-accent-brown mb-4"></i>
+                <h3 class="text-xl font-bold mb-3 text-primary-tan">Hadroh</h3>
+                <p class="text-gray-600">
+                    Seni musik Islami yang melatih kekompakan, vokal, dan memperkenalkan warisan budaya Islam. Siswa belajar seni tabuh rebana dan melantunkan sholawat.
+                </p>
+            </div>
+
+            <!-- Ekstrakurikuler 4: Kitab Kuning -->
+            <div class="program-card bg-white p-6 rounded-xl shadow-lg border-t-8 border-primary-tan/80">
+                <i data-lucide="scroll" class="w-10 h-10 text-accent-brown mb-4"></i>
+                <h3 class="text-xl font-bold mb-3 text-primary-tan">Kitab Kuning</h3>
+                <p class="text-gray-600">
+                    Kajian mendalam tentang literatur klasik Islam (*turats*), termasuk fiqh, aqidah, dan akhlak, sebagai dasar penguatan keilmuan dan pemahaman agama Islam.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Galeri Section -->
+    <section id="galeri" class="container-section bg-primary-tan/5">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 border-b-4 border-primary-tan inline-block pb-2 text-primary-tan">
+            Galeri Kegiatan
+        </h2>
+        
+        <p class="text-center text-lg mb-8 text-text-dark/80 max-w-2xl mx-auto">
+            Dokumentasi momen berharga siswa dalam kegiatan akademik, pengembangan karakter, dan pembinaan ruhiyah di MTS Ishthifaiyah Nahdliyah.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    
+    <div class="program-card bg-white rounded-lg shadow-md">
+        <div class="rounded-t-lg overflow-hidden h-40">
+            <img 
+                src="pramuka.jpeg" 
+                alt="Kegiatan Ekstrakurikuler Pramuka" 
+                class="w-full h-full object-cover transition duration-300 hover:scale-110"
+            >
+        </div>
+        <div class="p-3 text-center">
+            <h3 class="text-base font-bold text-gray-800">Pramuka</h3>
+        </div>
+    </div>
+
+    <div class="program-card bg-white rounded-lg shadow-md">
+        <div class="rounded-t-lg overflow-hidden h-40">
+            <img 
+                src="dramben.jpeg" 
+                alt="Kegiatan Ekstrakurikuler Marching Band" 
+                class="w-full h-full object-cover transition duration-300 hover:scale-110"
+            >
+        </div>
+        <div class="p-3 text-center">
+            <h3 class="text-base font-bold text-gray-800">Marching Band</h3>
+        </div>
+    </div>
+    
+    <div class="program-card bg-white rounded-lg shadow-md">
+        <div class="rounded-t-lg overflow-hidden h-40">
+            <img 
+                src="hadroh.jpeg" 
+                alt="Kegiatan Ekstrakurikuler Hadroh" 
+                class="w-full h-full object-cover transition duration-300 hover:scale-110"
+            >
+        </div>
+        <div class="p-3 text-center">
+            <h3 class="text-base font-bold text-gray-800">Hadroh</h3>
+        </div>
+    </div>
+    
+    <div class="program-card bg-white rounded-lg shadow-md">
+        <div class="rounded-t-lg overflow-hidden h-40">
+            <img 
+                src="kitab.jpeg" 
+                alt="Kajian Kitab Kuning" 
+                class="w-full h-full object-cover transition duration-300 hover:scale-110"
+            >
+        </div>
+        <div class="p-3 text-center">
+            <h3 class="text-base font-bold text-gray-800">Kitab Kuning</h3>
+        </div>
+    </div>
+    
+</div>
+    </section>
+
+    <!-- 6. Guru & Karyawan Section (BARU) -->
+    <section id="guru-karyawan" class="container-section bg-bg-light">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 border-b-4 border-accent-brown inline-block pb-2 text-accent-brown">
+            Struktur Organisasi
+        </h2>
+        <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-6 text-lg">
+            
+            <!-- Kepala Sekolah -->
+            <div class="flex items-center space-x-4 p-3 rounded-xl bg-primary-tan/10 shadow-sm border border-primary-tan/20">
+                <i data-lucide="user-check" class="w-8 h-8 text-primary-tan flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-accent-brown">Ibnu Umi Maktum, S.Pd.I</p>
+                    <p class="text-sm text-gray-600">Kepala Sekolah</p>
+                </div>
+            </div>
+
+            <!-- Komite -->
+            <div class="flex items-center space-x-4 p-3 rounded-xl bg-primary-tan/10 shadow-sm border border-primary-tan/20">
+                <i data-lucide="clipboard-list" class="w-8 h-8 text-primary-tan flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-accent-brown">A. Jazuli Fajari</p>
+                    <p class="text-sm text-gray-600">Komite</p>
+                </div>
+            </div>
+
+            <!-- Kepala Tata Usaha (Dulu Guru Fiqih) -->
+            <div class="flex items-center space-x-4 p-3 rounded-xl bg-primary-tan/10 shadow-sm border border-primary-tan/20">
+                <i data-lucide="shield-half" class="w-8 h-8 text-primary-tan flex-shrink-0"></i> 
+                <div>
+                    <p class="font-bold text-accent-brown">Aina Naili Zulfa,A.Md</p>
+                    <p class="text-sm text-gray-600">Kepala Tata Usaha</p>
+                </div>
+            </div>
+
+            <!-- Waka. Kurikulum (Dulu Guru Matematika & IPA) -->
+            <div class="flex items-center space-x-4 p-3 rounded-xl bg-primary-tan/10 shadow-sm border border-primary-tan/20">
+                <i data-lucide="user-cog" class="w-8 h-8 text-primary-tan flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-accent-brown">lis Mardiah Ulpah,S.Pd</p>
+                    <p class="text-sm text-gray-600">Waka. Kurikulum</p>
+                </div>
+            </div>
+
+            <!-- Waka. Kesiswaan (Dulu Guru Bahasa) -->
+            <div class="flex items-center space-x-4 p-3 rounded-xl bg-primary-tan/10 shadow-sm border border-primary-tan/20">
+                <i data-lucide="shield" class="w-8 h-8 text-primary-tan flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-accent-brown">Ahmad Mukhsin,S.Pd</p>
+                    <p class="text-sm text-gray-600">Waka. Kesiswaan</p>
+                </div>
+            </div>
+
+            <!-- Waka. Sarana dan Prasarana -->
+            <div class="flex items-center space-x-4 p-3 rounded-xl bg-primary-tan/10 shadow-sm border border-primary-tan/20">
+                <i data-lucide="shovel" class="w-8 h-8 text-primary-tan flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-accent-brown">Abdullah Faqih,S.Pd</p>
+                    <p class="text-sm text-gray-600">Waka. Sarana dan Prasarana</p>
+                </div>
+            </div>
+           
+		   <!-- Waka. Humas -->
+            <div class="flex items-center space-x-4 p-3 rounded-xl bg-primary-tan/10 shadow-sm border border-primary-tan/20">
+                <i data-lucide="shovel" class="w-8 h-8 text-primary-tan flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-accent-brown">Zulihah,S.Pd.I</p>
+                    <p class="text-sm text-gray-600">Waka. Humas</p>
+                </div>
+            </div>
+			
+        </div>
+    </section>
+
+    <!-- 7. Kontak Section (ID tetap #kontak) -->
+    <section id="kontak" class="container-section bg-bg-light">
+        <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 border-b-4 border-accent-brown inline-block pb-2 text-accent-brown">
+            Hubungi Kami
+        </h2>
+        <!-- Mengubah grid menjadi satu kolom dan menghapus kelas md:grid-cols-2 -->
+        <div class="max-w-3xl mx-auto space-y-8 bg-primary-tan/5 p-8 rounded-xl shadow-inner">
+            <!-- Informasi Kontak (Sekarang menempati seluruh lebar) -->
+            <div class="space-y-6">
+                <!-- Teks diubah menjadi Primary Tan -->
+                <h3 class="text-2xl font-bold text-primary-tan">MTS Ishthifaiyah Nahdliyah</h3>
+                <!-- ALAMAT TELAH DIFORMALISASI -->
+                <div class="flex items-start">
+                    <i data-lucide="map-pin" class="w-6 h-6 text-accent-brown mr-3 mt-1 flex-shrink-0"></i>
+                    <p>Banyurip Ageng, RT 04 RW 01, Desa/Kelurahan Banyurip, Kec. Pekalongan Selatan, Kota Pekalongan, Jawa Tengah</p>
+                </div>
+                <!-- Nomor Telepon Baru -->
+                <div class="flex items-start">
+                    <i data-lucide="phone" class="w-6 h-6 text-accent-brown mr-3 mt-1 flex-shrink-0"></i>
+                    <p>(0285)433212</p>
+                </div>
+                <div class="flex items-start">
+                    <i data-lucide="mail" class="w-6 h-6 text-accent-brown mr-3 mt-1 flex-shrink-0"></i>
+                    <p>mtsin@ymail.com</p>
+                </div>
+                <div class="mt-6">
+                    <!-- GOOGLE MAPS BARU (Embed untuk lokasi MTS Ishthifaiyah Nahdliyah) -->
+                    <iframe 
+                        class="w-full h-64 rounded-lg shadow-md"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5284!2d109.6582547!3d-6.9150035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7024e00508c909%3A0x673c6b29f9e7102e!2sMTS%20Ishthifaiyah%20Nahdliyah!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.closest('div').innerHTML='<p class=\'text-red-500\'>Peta gagal dimuat. Harap periksa koneksi internet.</p>'"
+                    ></iframe>
+                    
+                    <!-- Tombol diubah menjadi Primary Tan -->
+                    <a href="https://www.google.com/maps/search/MTS+Ishthifaiyah+Nahdliyah+Pekalongan" target="_blank" class="mt-4 block w-full text-center bg-primary-tan text-accent-brown font-bold py-3 px-4 rounded-lg hover:bg-primary-tan/90 transition duration-300 shadow-lg transform hover:scale-[1.01]">
+                        Lihat Lokasi di Google Maps
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Navigasi Internal yang Diminta Pengguna telah dihapus sepenuhnya dari sini. -->
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Footer menggunakan background Coklat Gelap (text-dark) dan teks Krem (bg-light) -->
+    <footer class="bg-accent-brown text-accent-cream py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 MTS Ishthifaiyah Nahdliyah - TKJ SMK Ma'arif NU Tirto. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-3">
+                <a href="https://www.facebook.com/mts.in.16?mibextid=rS40aB7S9Ucbxw6v" 
+                    target="_blank" 
+                    class="text-accent-cream hover:text-primary-tan transition"
+                    title="Kunjungi Facebook MTsIN Pekalongan">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                </a>
+                <a href="https://www.instagram.com/mtsin.pekalongan?igsh=MTBnbzNiNmZpZTYyag==" 
+                    target="_blank" 
+                    class="text-accent-cream hover:text-primary-tan transition"
+                    title="Kunjungi Instagram MTsIN Pekalongan">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="https://youtube.com/@mtsin1992?si=bEMKTgAf4OdgIq_j" 
+   class="text-accent-cream hover:text-primary-tan transition"
+   title="Kunjungi Channel YouTube MTsIN Pekalongan">
+    <i data-lucide="youtube" class="w-5 h-5"></i>
+</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk interaktivitas -->
+    <script>
+        // 1. Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Ganti icon menu
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons(); // Re-render Lucide icons
+        });
+
+        // 3. Smooth scrolling and closing mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Check if mobile menu is open, then close it
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = mobileMenuButton.querySelector('i');
+                    icon.setAttribute('data-lucide', 'menu');
+                    lucide.createIcons();
+                }
+                
+                // Smooth scroll functionality
+                const targetId = e.target.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
